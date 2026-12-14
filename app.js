@@ -1,6 +1,27 @@
 (() => {
   const WECHAT_ID = "qishu_2";
 
+  // ==================== LIVE BEIJING CLOCK ====================
+  const clockEl = document.getElementById("live-clock");
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: "Asia/Shanghai",
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).format(now);
+      clockEl.textContent = `CST ${fmt}`;
+    } catch (_) {
+      clockEl.textContent = "UTC+8";
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
   // ==================== TOAST ====================
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -9,13 +30,11 @@
     toastEl.textContent = msg;
     toastEl.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove("is-visible");
-    }, 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
   }
 
   // ==================== COPY WECHAT ====================
-  async function copyWechat(triggerBtn) {
+  async function copyWechat() {
     let copied = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -25,7 +44,6 @@
     } catch (_) {
       copied = false;
     }
-
     if (!copied) {
       const ta = document.createElement("textarea");
       ta.value = WECHAT_ID;
@@ -40,290 +58,297 @@
       }
       document.body.removeChild(ta);
     }
-
-    if (copied) {
-      showToast(`已复制微信号: ${WECHAT_ID}`);
-      if (triggerBtn) {
-        const orig = triggerBtn.dataset.origLabel || triggerBtn.textContent;
-        triggerBtn.dataset.origLabel = orig;
-        triggerBtn.textContent = "已复制 qishu_2";
-        setTimeout(() => {
-          triggerBtn.textContent = orig;
-        }, 1800);
-      }
-    } else {
-      showToast(`请手动复制微信号: ${WECHAT_ID}`);
-    }
+    showToast(copied ? `已复制微信号: ${WECHAT_ID}` : `微信号: ${WECHAT_ID}`);
   }
 
-  document.querySelectorAll("[data-copy-wechat]").forEach((btn) => {
-    btn.addEventListener("click", () => copyWechat(btn));
+  document.querySelectorAll("[data-copy-wechat]").forEach((el) => {
+    el.addEventListener("click", copyWechat);
   });
 
-  // ==================== OPTIONAL BGM TOGGLE ====================
-  const bgmBtn = document.getElementById("bgm-toggle");
-  const bgmAudio = document.getElementById("bgm-audio");
-  if (bgmBtn && bgmAudio) {
-    bgmBtn.addEventListener("click", async () => {
-      if (bgmAudio.paused) {
-        try {
-          await bgmAudio.play();
-          bgmBtn.classList.add("is-active");
-          bgmBtn.setAttribute("aria-pressed", "true");
-          bgmBtn.querySelector(".bgm-state").textContent = "ON";
-          showToast("BGM 已开启");
-        } catch (_) {
-          showToast("音频加载受限，请稍后再试");
-        }
-      } else {
-        bgmAudio.pause();
-        bgmBtn.classList.remove("is-active");
-        bgmBtn.setAttribute("aria-pressed", "false");
-        bgmBtn.querySelector(".bgm-state").textContent = "OFF";
-        showToast("BGM 已静音");
-      }
+  // ==================== WORK LEDGER ACCORDION & FILTER ====================
+  const workItems = Array.from(document.querySelectorAll(".work-item"));
+  workItems.forEach((item) => {
+    const trigger = item.querySelector(".work-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", willOpen);
+      trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      const toggleLabel = trigger.querySelector(".work-toggle");
+      if (toggleLabel) toggleLabel.textContent = willOpen ? "收起 −" : "展开 +";
     });
-  }
+  });
 
-  // ==================== PROJECT CATEGORY FILTER ====================
-  const filterBtns = document.querySelectorAll("[data-filter]");
-  const projectCards = document.querySelectorAll(".project-card");
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  const filterTabs = document.querySelectorAll("[data-filter]");
+  filterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.filter;
+      filterTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-pressed", active ? "true" : "false");
       });
-      projectCards.forEach((card) => {
-        const cats = (card.dataset.category || "").split(" ");
+      workItems.forEach((item) => {
+        const cats = (item.dataset.category || "").split(" ");
         const show = target === "all" || cats.includes(target);
-        card.classList.toggle("is-hidden", !show);
+        item.classList.toggle("is-hidden", !show);
       });
     });
   });
 
-  // ==================== INTERACTIVE ARCHITECTURE PIPELINES ====================
+  // ==================== BLUEPRINT PIPELINES ====================
   const PIPELINES = {
     health: {
-      title: "Apple Health & Weather -> Hermes -> 微信晨报",
+      title: "Apple Health & Weather → Hermes → 微信晨报",
       meta: "OPEN SOURCE · REAL DEVICE VERIFIED",
       nodes: [
-        { step: "01 / INPUT", name: "Apple Watch", detail: "自动采集昨日活动、心率与夜间睡眠数据" },
-        { step: "02 / TRIGGER", name: "iOS Shortcuts", detail: "独立快捷指令定时打包健康与本地天气 JSON" },
-        { step: "03 / SYNC", name: "iCloud Drive", detail: "个人设备间免公网暴露的安全文件同步" },
-        { step: "04 / PROCESS", name: "Mac Receiver", detail: "LaunchAgent 守护进程监听入库并交给 Hermes 分析" },
-        { step: "05 / DELIVER", name: "微信健康晨报", detail: "睡醒自动推送身体状态摘要与当日注意事项" }
+        { step: "01", name: "Apple Watch", desc: "自动采集昨日活动、心率与夜间睡眠数据" },
+        { step: "02", name: "iOS Shortcuts", desc: "独立快捷指令定时打包健康与本地天气 JSON" },
+        { step: "03", name: "iCloud Drive", desc: "个人设备间免公网暴露的授权同步通道" },
+        { step: "04", name: "Mac Receiver", desc: "LaunchAgent 守护进程监听入库并交给 Hermes 分析" },
+        { step: "05", name: "微信健康晨报", desc: "睡醒自动推送身体状态摘要与当日行动建议" }
       ],
-      specs: [
-        { k: "REPO", v: "782950051-hash/apple-health-ai-bridge" },
+      foot: [
+        { k: "REPOSITORY", v: "github.com/782950051-hash/apple-health-ai-bridge" },
         { k: "RUNTIME", v: "macOS LaunchAgent + iOS Shortcuts" },
-        { k: "STATUS", v: "LIVE · 每日定时自动投递" }
+        { k: "CADENCE", v: "每日定时无人值守运行" }
       ]
     },
     agents: {
-      title: "OpenClaw & Hermes 多智能体自治与内容闭环",
+      title: "OpenClaw & Hermes 多智能体情报与内容闭环",
       meta: "24/7 AUTONOMOUS PIPELINE",
       nodes: [
-        { step: "01 / INGEST", name: "全网情报抓取", detail: "7×24 监控国内外科技、电商与垂类公开信息源" },
-        { step: "02 / ALIGN", name: "多 Agent 记忆隔离", detail: "解决会话串线、状态漂移与长上下文压缩恢复" },
-        { step: "03 / ROUTE", name: "网关调度中枢", detail: "飞书知识库写入 + 微信指令远程控制本机执行" },
-        { step: "04 / CREATE", name: "自动化深度成稿", detail: "按结构化模板生成文章、小红书图文与审核校对" },
-        { step: "05 / PUBLISH", name: "草稿箱 / 自动发布", detail: "推送公众号草稿箱或自动发布，人工仅做终审" }
+        { step: "01", name: "全网情报抓取", desc: "7×24 监控国内外科技、电商与垂类公开信息源" },
+        { step: "02", name: "记忆与会话隔离", desc: "攻克多 Agent 串线、状态漂移与长会话压缩恢复" },
+        { step: "03", name: "飞书 / 微信网关", desc: "知识库自动写入 + 微信消息远程控制本机执行" },
+        { step: "04", name: "结构化深度成稿", desc: "自动生成深度文章、小红书图文与审核校对" },
+        { step: "05", name: "草稿箱 / 自动发布", desc: "推送公众号草稿箱或自动发布，人工仅做终审" }
       ],
-      specs: [
-        { k: "CORE", v: "OpenClaw + Hermes + Custom Skills" },
+      foot: [
+        { k: "CORE STACK", v: "OpenClaw · Hermes · Codex · Custom Skills" },
         { k: "CHANNELS", v: "微信 · 飞书 · 小红书 · 微信公众号" },
-        { k: "STATUS", v: "PRODUCTION · 持续迭代运行" }
+        { k: "MODE", v: "准生产级多节点持续运行" }
       ]
     },
     commerce: {
-      title: "闲鱼自动发货矩阵 & 企业 ERP 自动化插件",
-      meta: "COMMERCIAL · REAL REVENUE",
+      title: "闲鱼多店自动发货 & 企业 ERP 定制插件",
+      meta: "COMMERCIAL · PRODUCTION",
       nodes: [
-        { step: "01 / EVENT", name: "订单 / 业务触发", detail: "捕获闲鱼拍单消息或企业 ERP 内部单据变更" },
-        { step: "02 / RULE", name: "规则与成本校验", detail: "自动匹配商品卡密、成本库核对与异常标红" },
-        { step: "03 / EXEC", name: "自动发货 / 插件写入", detail: "秒级完成虚拟/工具发货或写入企业汇总表" },
-        { step: "04 / AUDIT", name: "票据与日志归档", detail: "PDF 发票批量清理、订单留痕与防重放校验" },
-        { step: "05 / SCALE", name: "多店复制扩张", detail: "首店跑通后快速复制到第 2 家店铺并行运转" }
+        { step: "01", name: "订单 / 单据触发", desc: "捕获闲鱼拍单消息或企业 ERP 内部单据变更" },
+        { step: "02", name: "规则与成本校验", desc: "自动匹配发货资源、成本库核对与异常标红" },
+        { step: "03", name: "自动发货 / 插件写入", desc: "秒级完成自动发货交付或写入企业业务汇总表" },
+        { step: "04", name: "票据与日志归档", desc: "PDF 发票批处理核对、订单留痕与防重放校验" },
+        { step: "05", name: "多店复制扩张", desc: "首店跑通后快速复制至第 2 家店铺并行运转" }
       ],
-      specs: [
-        { k: "DEPLOY", v: "xy-tools-hub + Enterprise ERP Plugin" },
-        { k: "SCALE", v: "闲鱼 1 号店稳定运行 · 2 号店搭建中" },
-        { k: "VALUE", v: "直接替代人工值守与重复财务表格操作" }
+      foot: [
+        { k: "DELIVERY", v: "xy-tools-hub + Enterprise ERP Plugin" },
+        { k: "SCALE", v: "闲鱼 1 号店稳定运行 · 2 号店拓展中" },
+        { k: "OUTCOME", v: "直接替代人工值守与重复财务报表操作" }
       ]
     }
   };
 
-  const archTabs = document.querySelectorAll("[data-pipeline]");
-  const archTitle = document.getElementById("arch-title");
-  const archMeta = document.getElementById("arch-meta");
-  const archNodes = document.getElementById("arch-nodes");
-  const archSpecs = document.getElementById("arch-specs");
+  const bpTabs = document.querySelectorAll("[data-pipeline]");
+  const bpTitle = document.getElementById("bp-title");
+  const bpMeta = document.getElementById("bp-meta");
+  const bpTrack = document.getElementById("bp-track");
+  const bpFoot = document.getElementById("bp-foot");
 
-  function renderPipeline(key) {
+  function renderBlueprint(key) {
     const data = PIPELINES[key];
-    if (!data || !archNodes || !archSpecs) return;
-    archTitle.textContent = data.title;
-    archMeta.textContent = data.meta;
-    archNodes.innerHTML = data.nodes
+    if (!data || !bpTrack || !bpFoot) return;
+    bpTitle.textContent = data.title;
+    bpMeta.textContent = data.meta;
+    bpTrack.innerHTML = data.nodes
       .map(
         (n) => `
-        <div class="pipe-node">
-          <span class="pipe-step">${n.step}</span>
-          <div class="pipe-name">${n.name}</div>
-          <div class="pipe-detail">${n.detail}</div>
+        <div class="schematic-node">
+          <div class="schematic-step">STEP ${n.step}</div>
+          <div class="schematic-name">${n.name}</div>
+          <div class="schematic-desc">${n.desc}</div>
         </div>`
       )
       .join("");
-    archSpecs.innerHTML = data.specs
+    bpFoot.innerHTML = data.foot
       .map(
-        (s) => `
+        (f) => `
         <div>
-          <span class="spec-k">${s.k}</span>
-          <span class="spec-v">${s.v}</span>
+          <span class="blueprint-foot-k">${f.k}</span>
+          <span class="blueprint-foot-v">${f.v}</span>
         </div>`
       )
       .join("");
   }
 
-  archTabs.forEach((tab) => {
+  bpTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const key = tab.dataset.pipeline;
-      archTabs.forEach((t) => {
-        t.classList.toggle("is-active", t === tab);
-        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      bpTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
       });
-      renderPipeline(key);
+      renderBlueprint(key);
     });
   });
 
-  renderPipeline("health");
+  renderBlueprint("health");
 
-  // ==================== INTERACTIVE GEEK TERMINAL ====================
-  const termBody = document.getElementById("terminal-body");
-  const termForm = document.getElementById("terminal-form");
-  const termInput = document.getElementById("terminal-input");
+  // ==================== COMMAND PALETTE (CMD+K) ====================
+  const backdrop = document.getElementById("palette-backdrop");
+  const paletteInput = document.getElementById("palette-input");
+  const paletteList = document.getElementById("palette-list");
 
-  const COMMANDS = {
-    help: () => [
-      `<span class="term-key">可用命令:</span>`,
-      `  <span class="term-ok">whoami</span>       查看王百万极客档案`,
-      `  <span class="term-ok">ls projects</span>  列出已上线与商业交付项目`,
-      `  <span class="term-ok">cat stack</span>    查看全栈工具链与运行环境`,
-      `  <span class="term-ok">status</span>       查看自动化节点在线状态`,
-      `  <span class="term-ok">wechat</span>       显示并一键复制微信号 (${WECHAT_ID})`,
-      `  <span class="term-ok">clear</span>        清空终端输出`
-    ],
-    whoami: () => [
-      `<span class="term-key">USER</span>      王百万 (王百万瞎机霸搞工作室)`,
-      `<span class="term-key">ROLE</span>      独立全栈极客 / AI 自动化架构师`,
-      `<span class="term-key">HOST</span>      Mac mini · 24/7 Local Agent Node`,
-      `<span class="term-key">FOCUS</span>     Multi-Agent · ERP 插件 · 闲鱼自动发货 · 硬件工具`,
-      `<span class="term-key">GITHUB</span>    github.com/782950051-hash`,
-      `<span class="term-key">MOTTO</span>     "不画 PPT，只交付跑在生产环境里的代码。"`
-    ],
-    "ls projects": () => [
-      `<span class="term-ok">[OPEN]</span>  apple-health-ai-bridge   Apple Watch + 天气 -> Hermes 微信晨报`,
-      `<span class="term-warn">[LIVE]</span>  xy-tools-hub             闲鱼自动发货系统 (第 2 家店扩张中)`,
-      `<span class="term-ok">[PROD]</span>  openclaw-hermes-bus      多智能体自治 / 飞书知识库 / 内容流水线`,
-      `<span class="term-ok">[B2B]</span>   enterprise-erp-plugin    企业 ERP 定制插件 & 成本/发票自动化`,
-      `<span class="term-ok">[ADV]</span>   delta-force-ai-ops       三角洲护航俱乐部 AI 应用落地指导`,
-      `<span class="term-ok">[APP]</span>   hardware-compare-wxapp   显卡/CPU/内存一键对比微信小程序`
-    ],
-    "cat stack": () => [
-      `<span class="term-key">AGENTS</span>    OpenClaw, Hermes, Codex, MCP, Custom Skills`,
-      `<span class="term-key">CODE</span>      Python, Node.js, TypeScript, Shell, Apple Shortcuts`,
-      `<span class="term-key">SYSTEMS</span>   macOS LaunchAgents, ERP Plugins, WeChat MiniProgram`,
-      `<span class="term-key">HARDWARE</span>  ESP32-S3, Apple HomeKit, Hive OS, FFmpeg YUV/H.264`
-    ],
-    status: () => [
-      `<span class="term-ok">●</span> apple-health-upload.daemon     <span class="term-ok">ACTIVE</span>`,
-      `<span class="term-ok">●</span> xianyu-auto-delivery-node      <span class="term-warn">SCALING (2 STORES)</span>`,
-      `<span class="term-ok">●</span> hermes-wechat-gateway          <span class="term-ok">ACTIVE</span>`,
-      `<span class="term-ok">●</span> hive-os-monitor.agent          <span class="term-ok">ACTIVE</span>`,
-      `<span class="term-ok">●</span> wangbaiwan.xyz (GitHub Pages)  <span class="term-ok">200 OK</span>`
-    ],
-    wechat: () => {
-      copyWechat();
-      return [
-        `<span class="term-ok">WeChat ID:</span> <span class="term-cmd">${WECHAT_ID}</span> <span class="term-dim">(已尝试复制到剪贴板)</span>`,
-        `<span class="term-dim">合作方向：企业 ERP 插件 / AI 自动化落地 / 顾问咨询</span>`
-      ];
+  const PALETTE_ACTIONS = [
+    {
+      label: "复制微信号 qishu_2",
+      hint: "WECHAT",
+      keywords: "wechat 微信 联系 copy qishu",
+      run: () => copyWechat()
+    },
+    {
+      label: "打开 Apple Health AI Bridge (GitHub)",
+      hint: "GITHUB ↗",
+      keywords: "apple health weather hermes 开源 github 微信晨报",
+      run: () => window.open("https://github.com/782950051-hash/apple-health-ai-bridge", "_blank", "noopener")
+    },
+    {
+      label: "打开 xy-tools-hub 闲鱼工具仓库 (GitHub)",
+      hint: "GITHUB ↗",
+      keywords: "xianyu 闲鱼 自动发货 xy-tools-hub github",
+      run: () => window.open("https://github.com/782950051-hash/xy-tools-hub", "_blank", "noopener")
+    },
+    {
+      label: "访问 GitHub 主页 (782950051-hash)",
+      hint: "GITHUB ↗",
+      keywords: "github 源码 仓库",
+      run: () => window.open("https://github.com/782950051-hash", "_blank", "noopener")
+    },
+    {
+      label: "跳转到 01 作品矩阵",
+      hint: "#projects",
+      keywords: "projects 作品 erp 三角洲 小程序",
+      run: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
+    },
+    {
+      label: "跳转到 02 系统架构蓝图",
+      hint: "#architecture",
+      keywords: "architecture 架构 管线 openclaw hermes",
+      run: () => document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" })
+    },
+    {
+      label: "跳转到 03 极客实验室",
+      hint: "#lab",
+      keywords: "lab 实验 esp32 hiveos gate homekit ffmpeg",
+      run: () => document.getElementById("lab")?.scrollIntoView({ behavior: "smooth" })
+    },
+    {
+      label: "跳转到 04 联系与小程序码",
+      hint: "#contact",
+      keywords: "contact 联系 二维码 小程序",
+      run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
     }
-  };
+  ];
 
-  function appendLines(lines) {
-    if (!termBody) return;
-    lines.forEach((html) => {
-      const div = document.createElement("div");
-      div.className = "term-line";
-      div.innerHTML = html;
-      termBody.appendChild(div);
+  let filteredActions = PALETTE_ACTIONS.slice();
+  let selectedIndex = 0;
+
+  function renderPalette() {
+    if (!paletteList) return;
+    if (!filteredActions.length) {
+      paletteList.innerHTML = `<div class="palette-item"><span>无匹配指令</span><span class="palette-item-hint">ESC</span></div>`;
+      return;
+    }
+    paletteList.innerHTML = filteredActions
+      .map(
+        (act, idx) => `
+        <button type="button" class="palette-item ${idx === selectedIndex ? "is-selected" : ""}" data-palette-idx="${idx}">
+          <span>${act.label}</span>
+          <span class="palette-item-hint">${act.hint}</span>
+        </button>`
+      )
+      .join("");
+
+    paletteList.querySelectorAll("[data-palette-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.paletteIdx);
+        executePaletteAction(idx);
+      });
     });
-    termBody.scrollTop = termBody.scrollHeight;
   }
 
-  function runCommand(rawCmd) {
-    const cmd = rawCmd.trim().toLowerCase();
-    if (!cmd) return;
-    if (cmd === "clear") {
-      if (termBody) termBody.innerHTML = "";
+  function openPalette() {
+    if (!backdrop || !paletteInput) return;
+    backdrop.classList.add("is-open");
+    backdrop.setAttribute("aria-hidden", "false");
+    paletteInput.value = "";
+    filteredActions = PALETTE_ACTIONS.slice();
+    selectedIndex = 0;
+    renderPalette();
+    paletteInput.focus();
+  }
+
+  function closePalette() {
+    if (!backdrop) return;
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+  }
+
+  function executePaletteAction(idx) {
+    const act = filteredActions[idx];
+    closePalette();
+    if (act) act.run();
+  }
+
+  document.querySelectorAll("[data-open-palette]").forEach((btn) => {
+    btn.addEventListener("click", openPalette);
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closePalette();
+    });
+  }
+
+  if (paletteInput) {
+    paletteInput.addEventListener("input", () => {
+      const q = paletteInput.value.trim().toLowerCase();
+      filteredActions = PALETTE_ACTIONS.filter(
+        (a) => a.label.toLowerCase().includes(q) || a.keywords.toLowerCase().includes(q)
+      );
+      selectedIndex = 0;
+      renderPalette();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (backdrop?.classList.contains("is-open")) closePalette();
+      else openPalette();
       return;
     }
 
-    appendLines([
-      `<span class="term-prompt">wangbaiwan@lab ~ %</span> <span class="term-cmd">${escapeHtml(rawCmd.trim())}</span>`
-    ]);
+    if (!backdrop?.classList.contains("is-open")) return;
 
-    const aliasMap = {
-      ls: "ls projects",
-      projects: "ls projects",
-      stack: "cat stack",
-      contact: "wechat",
-      uptime: "status"
-    };
-    const resolved = COMMANDS[cmd] ? cmd : aliasMap[cmd];
-    if (resolved && COMMANDS[resolved]) {
-      appendLines(COMMANDS[resolved]());
-    } else {
-      appendLines([
-        `<span class="term-warn">zsh: command not found: ${escapeHtml(rawCmd.trim())}</span> <span class="term-dim">— 输入 help 查看可用命令</span>`
-      ]);
-    }
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  // Initial boot output
-  if (termBody) {
-    appendLines([
-      `<span class="term-prompt">wangbaiwan@lab ~ %</span> <span class="term-cmd">whoami</span>`,
-      ...COMMANDS.whoami(),
-      `<span class="term-dim">--- 输入 help 或点击上方快捷命令交互 ---</span>`
-    ]);
-  }
-
-  if (termForm && termInput) {
-    termForm.addEventListener("submit", (e) => {
+    if (e.key === "Escape") {
       e.preventDefault();
-      const val = termInput.value;
-      termInput.value = "";
-      runCommand(val);
-    });
-  }
-
-  document.querySelectorAll("[data-cmd]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      runCommand(chip.dataset.cmd);
-      if (termInput) termInput.focus();
-    });
+      closePalette();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (filteredActions.length) {
+        selectedIndex = (selectedIndex + 1) % filteredActions.length;
+        renderPalette();
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (filteredActions.length) {
+        selectedIndex = (selectedIndex - 1 + filteredActions.length) % filteredActions.length;
+        renderPalette();
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      executePaletteAction(selectedIndex);
+    }
   });
 })();
