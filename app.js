@@ -6,14 +6,13 @@
   function updateClock() {
     if (!clockEl) return;
     try {
-      const now = new Date();
       const fmt = new Intl.DateTimeFormat("zh-CN", {
         timeZone: "Asia/Shanghai",
         hour12: false,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit"
-      }).format(now);
+      }).format(new Date());
       clockEl.textContent = `CST ${fmt}`;
     } catch (_) {
       clockEl.textContent = "UTC+8";
@@ -65,189 +64,72 @@
     el.addEventListener("click", copyWechat);
   });
 
-  // ==================== WORK LEDGER ACCORDION & FILTER ====================
-  const workItems = Array.from(document.querySelectorAll(".work-item"));
-  workItems.forEach((item) => {
-    const trigger = item.querySelector(".work-trigger");
-    if (!trigger) return;
-    trigger.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("is-open");
-      item.classList.toggle("is-open", willOpen);
-      trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      const toggleLabel = trigger.querySelector(".work-toggle");
-      if (toggleLabel) toggleLabel.textContent = willOpen ? "收起 −" : "展开 +";
-    });
-  });
+  // ==================== MOBILE MENU ====================
+  const menuToggle = document.getElementById("menu-toggle");
+  const menuClose = document.getElementById("menu-close");
+  const mobileMenu = document.getElementById("mobile-menu");
 
-  const filterTabs = document.querySelectorAll("[data-filter]");
-  filterTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.filter;
-      filterTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-      workItems.forEach((item) => {
-        const cats = (item.dataset.category || "").split(" ");
-        const show = target === "all" || cats.includes(target);
-        item.classList.toggle("is-hidden", !show);
-      });
-    });
-  });
-
-  // ==================== BLUEPRINT PIPELINES ====================
-  const PIPELINES = {
-    health: {
-      title: "Apple Health & Weather → Hermes → 微信晨报",
-      meta: "OPEN SOURCE · REAL DEVICE VERIFIED",
-      nodes: [
-        { step: "01", name: "Apple Watch", desc: "自动采集昨日活动、心率与夜间睡眠数据" },
-        { step: "02", name: "iOS Shortcuts", desc: "独立快捷指令定时打包健康与本地天气 JSON" },
-        { step: "03", name: "iCloud Drive", desc: "个人设备间免公网暴露的授权同步通道" },
-        { step: "04", name: "Mac Receiver", desc: "LaunchAgent 守护进程监听入库并交给 Hermes 分析" },
-        { step: "05", name: "微信健康晨报", desc: "睡醒自动推送身体状态摘要与当日行动建议" }
-      ],
-      foot: [
-        { k: "REPOSITORY", v: "github.com/782950051-hash/apple-health-ai-bridge" },
-        { k: "RUNTIME", v: "macOS LaunchAgent + iOS Shortcuts" },
-        { k: "CADENCE", v: "每日定时无人值守运行" }
-      ]
-    },
-    agents: {
-      title: "OpenClaw & Hermes 多智能体情报与内容闭环",
-      meta: "24/7 AUTONOMOUS PIPELINE",
-      nodes: [
-        { step: "01", name: "全网情报抓取", desc: "7×24 监控国内外科技、电商与垂类公开信息源" },
-        { step: "02", name: "记忆与会话隔离", desc: "攻克多 Agent 串线、状态漂移与长会话压缩恢复" },
-        { step: "03", name: "飞书 / 微信网关", desc: "知识库自动写入 + 微信消息远程控制本机执行" },
-        { step: "04", name: "结构化深度成稿", desc: "自动生成深度文章、小红书图文与审核校对" },
-        { step: "05", name: "草稿箱 / 自动发布", desc: "推送公众号草稿箱或自动发布，人工仅做终审" }
-      ],
-      foot: [
-        { k: "CORE STACK", v: "OpenClaw · Hermes · Codex · Custom Skills" },
-        { k: "CHANNELS", v: "微信 · 飞书 · 小红书 · 微信公众号" },
-        { k: "MODE", v: "准生产级多节点持续运行" }
-      ]
-    },
-    commerce: {
-      title: "闲鱼多店自动发货 & 企业 ERP 定制插件",
-      meta: "COMMERCIAL · PRODUCTION",
-      nodes: [
-        { step: "01", name: "订单 / 单据触发", desc: "捕获闲鱼拍单消息或企业 ERP 内部单据变更" },
-        { step: "02", name: "规则与成本校验", desc: "自动匹配发货资源、成本库核对与异常标红" },
-        { step: "03", name: "自动发货 / 插件写入", desc: "秒级完成自动发货交付或写入企业业务汇总表" },
-        { step: "04", name: "票据与日志归档", desc: "PDF 发票批处理核对、订单留痕与防重放校验" },
-        { step: "05", name: "多店复制扩张", desc: "首店跑通后快速复制至第 2 家店铺并行运转" }
-      ],
-      foot: [
-        { k: "DELIVERY", v: "xy-tools-hub + Enterprise ERP Plugin" },
-        { k: "SCALE", v: "闲鱼 1 号店稳定运行 · 2 号店拓展中" },
-        { k: "OUTCOME", v: "直接替代人工值守与重复财务报表操作" }
-      ]
-    }
-  };
-
-  const bpTabs = document.querySelectorAll("[data-pipeline]");
-  const bpTitle = document.getElementById("bp-title");
-  const bpMeta = document.getElementById("bp-meta");
-  const bpTrack = document.getElementById("bp-track");
-  const bpFoot = document.getElementById("bp-foot");
-
-  function renderBlueprint(key) {
-    const data = PIPELINES[key];
-    if (!data || !bpTrack || !bpFoot) return;
-    bpTitle.textContent = data.title;
-    bpMeta.textContent = data.meta;
-    bpTrack.innerHTML = data.nodes
-      .map(
-        (n) => `
-        <div class="schematic-node">
-          <div class="schematic-step">STEP ${n.step}</div>
-          <div class="schematic-name">${n.name}</div>
-          <div class="schematic-desc">${n.desc}</div>
-        </div>`
-      )
-      .join("");
-    bpFoot.innerHTML = data.foot
-      .map(
-        (f) => `
-        <div>
-          <span class="blueprint-foot-k">${f.k}</span>
-          <span class="blueprint-foot-v">${f.v}</span>
-        </div>`
-      )
-      .join("");
+  function setMenuOpen(open) {
+    if (!mobileMenu) return;
+    mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    if (menuToggle) menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
   }
 
-  bpTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const key = tab.dataset.pipeline;
-      bpTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      renderBlueprint(key);
+  if (menuToggle) menuToggle.addEventListener("click", () => setMenuOpen(true));
+  if (menuClose) menuClose.addEventListener("click", () => setMenuOpen(false));
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setMenuOpen(false));
     });
-  });
+  }
 
-  renderBlueprint("health");
+  // ==================== GENERIC CATEGORY FILTER (/work & /lab) ====================
+  const filterTabs = document.querySelectorAll("[data-filter]");
+  const filterTargets = document.querySelectorAll("[data-category]");
 
-  // ==================== COMMAND PALETTE (CMD+K) ====================
+  if (filterTabs.length && filterTargets.length) {
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.filter;
+        filterTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        filterTargets.forEach((item) => {
+          const cats = (item.dataset.category || "").split(" ");
+          const show = target === "all" || cats.includes(target);
+          item.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  }
+
+  // ==================== GLOBAL COMMAND PALETTE (CMD+K) ====================
   const backdrop = document.getElementById("palette-backdrop");
   const paletteInput = document.getElementById("palette-input");
   const paletteList = document.getElementById("palette-list");
 
+  const go = (href) => {
+    window.location.href = href;
+  };
+
   const PALETTE_ACTIONS = [
-    {
-      label: "复制微信号 qishu_2",
-      hint: "WECHAT",
-      keywords: "wechat 微信 联系 copy qishu",
-      run: () => copyWechat()
-    },
-    {
-      label: "打开 Apple Health AI Bridge (GitHub)",
-      hint: "GITHUB ↗",
-      keywords: "apple health weather hermes 开源 github 微信晨报",
-      run: () => window.open("https://github.com/782950051-hash/apple-health-ai-bridge", "_blank", "noopener")
-    },
-    {
-      label: "打开 xy-tools-hub 闲鱼工具仓库 (GitHub)",
-      hint: "GITHUB ↗",
-      keywords: "xianyu 闲鱼 自动发货 xy-tools-hub github",
-      run: () => window.open("https://github.com/782950051-hash/xy-tools-hub", "_blank", "noopener")
-    },
-    {
-      label: "访问 GitHub 主页 (782950051-hash)",
-      hint: "GITHUB ↗",
-      keywords: "github 源码 仓库",
-      run: () => window.open("https://github.com/782950051-hash", "_blank", "noopener")
-    },
-    {
-      label: "跳转到 01 作品矩阵",
-      hint: "#projects",
-      keywords: "projects 作品 erp 三角洲 小程序",
-      run: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
-    },
-    {
-      label: "跳转到 02 系统架构蓝图",
-      hint: "#architecture",
-      keywords: "architecture 架构 管线 openclaw hermes",
-      run: () => document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" })
-    },
-    {
-      label: "跳转到 03 极客实验室",
-      hint: "#lab",
-      keywords: "lab 实验 esp32 hiveos gate homekit ffmpeg",
-      run: () => document.getElementById("lab")?.scrollIntoView({ behavior: "smooth" })
-    },
-    {
-      label: "跳转到 04 联系与小程序码",
-      hint: "#contact",
-      keywords: "contact 联系 二维码 小程序",
-      run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-    }
+    { label: "首页 · 王百万瞎机霸搞工作室", hint: "/", keywords: "home 首页 index", run: () => go("/") },
+    { label: "作品集 · 全部 6 个生产级项目", hint: "/work/", keywords: "work projects 作品", run: () => go("/work/") },
+    { label: "01 · Apple Health AI Bridge", hint: "/work/health-bridge/", keywords: "apple health weather hermes 晨报 开源", run: () => go("/work/health-bridge/") },
+    { label: "02 · 闲鱼自动发货与多店矩阵", hint: "/work/xianyu/", keywords: "xianyu 闲鱼 自动发货 店铺 xy-tools-hub", run: () => go("/work/xianyu/") },
+    { label: "03 · OpenClaw & Hermes 多智能体中枢", hint: "/work/agents/", keywords: "openclaw hermes agent 多智能体 飞书 公众号 小红书", run: () => go("/work/agents/") },
+    { label: "04 · 企业 ERP 定制插件与财务自动化", hint: "/work/erp/", keywords: "erp 企业 插件 成本 发票 pdf", run: () => go("/work/erp/") },
+    { label: "05 · 三角洲护航俱乐部 AI 应用指导", hint: "/work/delta-force/", keywords: "delta 三角洲 护航 俱乐部 顾问 ai", run: () => go("/work/delta-force/") },
+    { label: "06 · 硬件对比助手微信小程序", hint: "/work/hardware-app/", keywords: "hardware 硬件 显卡 cpu 内存 小程序", run: () => go("/work/hardware-app/") },
+    { label: "极客实验室 · 8 项底层折腾记录", hint: "/lab/", keywords: "lab 实验 esp32 hiveos gate homekit ffmpeg", run: () => go("/lab/") },
+    { label: "关于王百万 · 信条、工具链与里程碑", hint: "/about/", keywords: "about 关于 个人 经历 工具栈", run: () => go("/about/") },
+    { label: "合作与联系 · 微信 & 小程序码", hint: "/contact/", keywords: "contact 合作 联系 微信 二维码", run: () => go("/contact/") },
+    { label: "复制微信号 qishu_2", hint: "WECHAT", keywords: "copy wechat 微信 qishu", run: () => copyWechat() },
+    { label: "访问 GitHub 主页 (782950051-hash)", hint: "GITHUB ↗", keywords: "github 源码 仓库", run: () => window.open("https://github.com/782950051-hash", "_blank", "noopener") }
   ];
 
   let filteredActions = PALETTE_ACTIONS.slice();
@@ -256,7 +138,7 @@
   function renderPalette() {
     if (!paletteList) return;
     if (!filteredActions.length) {
-      paletteList.innerHTML = `<div class="palette-item"><span>无匹配指令</span><span class="palette-item-hint">ESC</span></div>`;
+      paletteList.innerHTML = `<div class="palette-item"><span>无匹配结果</span><span class="palette-item-hint">ESC</span></div>`;
       return;
     }
     paletteList.innerHTML = filteredActions
@@ -270,15 +152,13 @@
       .join("");
 
     paletteList.querySelectorAll("[data-palette-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.paletteIdx);
-        executePaletteAction(idx);
-      });
+      btn.addEventListener("click", () => executePaletteAction(Number(btn.dataset.paletteIdx)));
     });
   }
 
   function openPalette() {
     if (!backdrop || !paletteInput) return;
+    setMenuOpen(false);
     backdrop.classList.add("is-open");
     backdrop.setAttribute("aria-hidden", "false");
     paletteInput.value = "";
@@ -329,12 +209,22 @@
       return;
     }
 
+    if (e.key === "Escape") {
+      if (backdrop?.classList.contains("is-open")) {
+        e.preventDefault();
+        closePalette();
+        return;
+      }
+      if (mobileMenu?.classList.contains("is-open")) {
+        e.preventDefault();
+        setMenuOpen(false);
+        return;
+      }
+    }
+
     if (!backdrop?.classList.contains("is-open")) return;
 
-    if (e.key === "Escape") {
-      e.preventDefault();
-      closePalette();
-    } else if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
       if (filteredActions.length) {
         selectedIndex = (selectedIndex + 1) % filteredActions.length;

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极客实验室 — 王百万 · 瞎机霸搞工作室</title>
+  <meta name="description" content="王百万极客实验室：小智 AI 桌面控制、ESP32-S3 嵌入式助手、Hive OS 监控、Gate 新币模拟交易、FFmpeg 编码管线与 HomeKit 空调桥接。" />
+  <meta name="theme-color" content="#07070b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wangbaiwan.xyz/lab/" />
+  <meta property="og:title" content="极客实验室 — 王百万 · 瞎机霸搞工作室" />
+  <meta property="og:description" content="王百万极客实验室：小智 AI 桌面控制、ESP32-S3 嵌入式助手、Hive OS 监控、Gate 新币模拟交易、FFmpeg 编码管线与 HomeKit 空调桥接。" />
+  <link rel="canonical" href="https://wangbaiwan.xyz/lab/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="王百万 · 瞎机霸搞工作室首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>wangbaiwan.xyz</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/work/">作品</a>
+        <a href="/lab/" class="is-current" aria-current="page">实验室</a>
+        <a href="/about/">关于</a>
+        <a href="/contact/">合作</a>
+      </nav>
+
+      <div class="header-right">
+        <span id="live-clock" class="live-clock" aria-label="当前北京时间">CST --:--:--</span>
+        <button class="cmd-trigger" type="button" data-open-palette aria-label="打开快捷指令面板">
+          <span class="cmd-label">指令台</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航菜单">
+          菜单
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="wrap mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <span class="mono" style="font-size:12px;color:var(--dim);">NAVIGATION // WANGBAIWAN.XYZ</span>
+        <button id="menu-close" class="menu-toggle" type="button" aria-label="关闭导航菜单">关闭 ✕</button>
+      </div>
+      <nav class="mobile-nav-list" aria-label="移动端导航">
+        <a href="/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">01</span>
+          <span>首页</span>
+        </a>
+        <a href="/work/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">02</span>
+          <span>作品</span>
+        </a>
+        <a href="/lab/" class="mobile-nav-link is-current">
+          <span class="mobile-nav-idx">03</span>
+          <span>实验室</span>
+        </a>
+        <a href="/about/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">04</span>
+          <span>关于</span>
+        </a>
+        <a href="/contact/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">05</span>
+          <span>合作</span>
+        </a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <button class="action-primary" type="button" data-copy-wechat>复制微信号 qishu_2</button>
+        <a class="action-link" href="https://github.com/782950051-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="aurora aurora-sub" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/">首页</a> <span>/</span> <span>极客实验室</span></div>
+        <h1 class="page-title">极客实验室与底层折腾记录</h1>
+        <p class="page-lead">主线产品之外，在嵌入式硬件、桌面代理、算力监控、音视频编码与量化脚本上的持续开坑。</p>
+
+        <div class="filter-tabs" role="group" aria-label="按实验领域筛选">
+          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">全部 08</button>
+          <button class="filter-tab" type="button" data-filter="ai" aria-pressed="false">AI 与代理</button>
+          <button class="filter-tab" type="button" data-filter="hardware" aria-pressed="false">硬件与物联网</button>
+          <button class="filter-tab" type="button" data-filter="infra" aria-pressed="false">底层与运维</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="lab-cards-grid">
+          
+          <article class="lab-card" data-category="ai" style="--hue: #2ee6c5">
+            <div class="lab-card-top">
+              <span class="lab-name">desktop-ai-bridge</span>
+              <span class="lab-domain">COMPUTER USE</span>
+            </div>
+            <p class="lab-summary">小智 AI 与电脑控制桥接：结合桌面截图、OCR 识别与本地代理，用自然语言直接驱动本地电脑操作。</p>
+          </article>
+          <article class="lab-card" data-category="hardware" style="--hue: #ffb224">
+            <div class="lab-card-top">
+              <span class="lab-name">esp32-s3-assistant</span>
+              <span class="lab-domain">EMBEDDED / IOT</span>
+            </div>
+            <p class="lab-summary">ESP32-S3 嵌入式 AI 语音助手功能重设计，探索低功耗端侧硬件与语音主动关怀交互。</p>
+          </article>
+          <article class="lab-card" data-category="infra" style="--hue: #5b8cff">
+            <div class="lab-card-top">
+              <span class="lab-name">hiveos-monitor</span>
+              <span class="lab-domain">INFRA / OPS</span>
+            </div>
+            <p class="lab-summary">macOS LaunchAgent 后台守护进程与微信指令联动，出门在外发一句「算力」即可查询 Hive OS 集群实时状态。</p>
+          </article>
+          <article class="lab-card" data-category="infra" style="--hue: #ff5fa2">
+            <div class="lab-card-top">
+              <span class="lab-name">gate-paper-trader</span>
+              <span class="lab-domain">QUANT / SCRIPT</span>
+            </div>
+            <p class="lab-summary">Gate 新币行情监听与自动化模拟交易守护程序，持续验证事件驱动量化策略。</p>
+          </article>
+          <article class="lab-card" data-category="infra" style="--hue: #b6f03c">
+            <div class="lab-card-top">
+              <span class="lab-name">media-codec-pipeline</span>
+              <span class="lab-domain">FFMPEG / CODEC</span>
+            </div>
+            <p class="lab-summary">FFmpeg 底层视频批处理管线，涵盖批量剪除黑屏、YUV 色彩通道与 H.264 编码参数精细控制。</p>
+          </article>
+          <article class="lab-card" data-category="hardware" style="--hue: #ff7a45">
+            <div class="lab-card-top">
+              <span class="lab-name">homekit-ac-bridge</span>
+              <span class="lab-domain">SMART HOME</span>
+            </div>
+            <p class="lab-summary">将传统美的空调桥接接入 Apple 家庭（HomeKit），打通 Siri 语音与自动化温控场景。</p>
+          </article>
+          <article class="lab-card" data-category="infra" style="--hue: #2ee6c5">
+            <div class="lab-card-top">
+              <span class="lab-name">isolated-shop-browser</span>
+              <span class="lab-domain">BROWSER / NET</span>
+            </div>
+            <p class="lab-summary">面向电商运营的专用网络隔离与环境检测浏览器工具，保障多店铺网络环境稳定安全。</p>
+          </article>
+          <article class="lab-card" data-category="ai" style="--hue: #5b8cff">
+            <div class="lab-card-top">
+              <span class="lab-name">wechat-codex-remote</span>
+              <span class="lab-domain">REMOTE OPS</span>
+            </div>
+            <p class="lab-summary">微信直连本机 Codex / Hermes 网关，手机发消息即可远程派发代码任务、查看进度并控制 Mac 主机。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 王百万瞎机霸搞工作室 · wangbaiwan.xyz</div>
+      <div class="footer-links">
+        <a href="/work/">作品</a>
+        <a href="/lab/">实验室</a>
+        <a href="/about/">关于</a>
+        <a href="/contact/">合作</a>
+        <a href="https://github.com/782950051-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" data-open-palette>⌘K 指令台</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="palette-backdrop" class="palette-backdrop" aria-hidden="true">
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="极客快捷指令台">
+      <div class="palette-input-wrap">
+        <span class="palette-prompt">&gt;</span>
+        <input id="palette-input" class="palette-input" type="text" placeholder="搜索项目、跳转页面、复制微信号..." autocomplete="off" />
+        <span class="palette-esc">ESC</span>
+      </div>
+      <div id="palette-list" class="palette-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

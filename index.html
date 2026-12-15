@@ -3,54 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>王百万 · 瞎机霸搞工作室 | 全栈极客 &amp; AI 自动化工程</title>
-  <meta name="description" content="王百万瞎机霸搞工作室 — 独立全栈极客与 AI 自动化架构师。交付 Apple Health AI Bridge、闲鱼多店自动发货、OpenClaw/Hermes 多智能体系统、企业 ERP 定制插件、三角洲护航俱乐部 AI 应用落地与硬件对比小程序。" />
+  <title>王百万 · 瞎机霸搞工作室</title>
+  <meta name="description" content="王百万瞎机霸搞工作室 — 独立全栈极客与 AI 自动化架构师。交付 Apple Health AI Bridge、闲鱼多店自动发货、OpenClaw/Hermes 多智能体系统、企业 ERP 定制插件与硬件对比小程序。" />
   <meta name="theme-color" content="#07070b" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wangbaiwan.xyz/" />
   <meta property="og:title" content="王百万 · 瞎机霸搞工作室" />
-  <meta property="og:description" content="一个人，写能自己赚钱和干活的系统。多智能体自治、Apple Health 微信晨报、闲鱼双店自动发货、企业 ERP 定制插件与硬核实验。" />
+  <meta property="og:description" content="王百万瞎机霸搞工作室 — 独立全栈极客与 AI 自动化架构师。交付 Apple Health AI Bridge、闲鱼多店自动发货、OpenClaw/Hermes 多智能体系统、企业 ERP 定制插件与硬件对比小程序。" />
+  <link rel="canonical" href="https://wangbaiwan.xyz/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>
-    (function () {
-      var t = new URLSearchParams(location.search).get("theme");
-      if (t) document.documentElement.setAttribute("data-theme", t);
-    })();
-  </script>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文内容</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="王百万瞎机霸搞工作室首页">
+      <a class="brand" href="/" aria-label="王百万 · 瞎机霸搞工作室首页">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>wangbaiwan.xyz</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#projects">作品</a>
-        <a href="#architecture">架构</a>
-        <a href="#lab">实验室</a>
-        <a href="#contact">联系</a>
+        <a href="/" class="is-current" aria-current="page">首页</a>
+        <a href="/work/">作品</a>
+        <a href="/lab/">实验室</a>
+        <a href="/about/">关于</a>
+        <a href="/contact/">合作</a>
       </nav>
 
       <div class="header-right">
         <span id="live-clock" class="live-clock" aria-label="当前北京时间">CST --:--:--</span>
         <button class="cmd-trigger" type="button" data-open-palette aria-label="打开快捷指令面板">
-          <span>指令台</span>
+          <span class="cmd-label">指令台</span>
           <kbd>⌘K</kbd>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航菜单">
+          菜单
         </button>
       </div>
     </div>
   </header>
 
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="wrap mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <span class="mono" style="font-size:12px;color:var(--dim);">NAVIGATION // WANGBAIWAN.XYZ</span>
+        <button id="menu-close" class="menu-toggle" type="button" aria-label="关闭导航菜单">关闭 ✕</button>
+      </div>
+      <nav class="mobile-nav-list" aria-label="移动端导航">
+        <a href="/" class="mobile-nav-link is-current">
+          <span class="mobile-nav-idx">01</span>
+          <span>首页</span>
+        </a>
+        <a href="/work/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">02</span>
+          <span>作品</span>
+        </a>
+        <a href="/lab/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">03</span>
+          <span>实验室</span>
+        </a>
+        <a href="/about/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">04</span>
+          <span>关于</span>
+        </a>
+        <a href="/contact/" class="mobile-nav-link">
+          <span class="mobile-nav-idx">05</span>
+          <span>合作</span>
+        </a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <button class="action-primary" type="button" data-copy-wechat>复制微信号 qishu_2</button>
+        <a class="action-link" href="https://github.com/782950051-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
   <main id="main">
-    <!-- ==================== HERO ==================== -->
-    <section id="top" class="hero">
+
+    <section class="hero">
       <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="wrap">
         <div class="hero-meta-bar">
@@ -74,500 +108,149 @@
             <p class="hero-copy">
               不画 PPT，不做概念演示。从 Apple Watch 健康与天气自动桥梁、OpenClaw / Hermes 多智能体自治，到闲鱼双店自动发货、企业 ERP 定制插件与垂直行业 AI 落地——只交付真实跑在生产环境里的代码。
             </p>
-
             <div class="hero-actions">
-              <a class="action-primary" href="#projects">查看已交付作品 ↓</a>
+              <a class="action-primary" href="/work/">探索全部作品 →</a>
+              <a class="action-secondary" href="/contact/">联系与合作</a>
               <button class="action-link" type="button" data-open-palette>按 ⌘K 呼出指令台</button>
-              <a class="action-link" href="https://github.com/782950051-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
 
-          <aside class="telemetry" aria-label="当前运行中的核心系统">
-            <div class="telemetry-head">LIVE PRODUCTION LEDGER</div>
-            <div class="telemetry-list">
-              <div class="telemetry-row">
-                <span class="telemetry-idx">01</span>
-                <div>
-                  <span class="telemetry-name">apple-health-ai-bridge</span>
-                  <span class="telemetry-note">GitHub 开源 · Apple Watch + 天气 → 微信晨报</span>
-                </div>
-              </div>
-              <div class="telemetry-row">
-                <span class="telemetry-idx">02</span>
-                <div>
-                  <span class="telemetry-name">闲鱼自动发货矩阵</span>
-                  <span class="telemetry-note">1 号店稳定运行 · 2 号店复制扩张中</span>
-                </div>
-              </div>
-              <div class="telemetry-row">
-                <span class="telemetry-idx">03</span>
-                <div>
-                  <span class="telemetry-name">OpenClaw &amp; Hermes 中枢</span>
-                  <span class="telemetry-note">24/7 多智能体自治 · 飞书/微信/公众号闭环</span>
-                </div>
-              </div>
-              <div class="telemetry-row">
-                <span class="telemetry-idx">04</span>
-                <div>
-                  <span class="telemetry-name">企业 ERP 插件 &amp; AI 顾问</span>
-                  <span class="telemetry-note">ERP 定制交付 · 三角洲护航俱乐部 AI 落地</span>
-                </div>
-              </div>
+          <aside class="hero-stats" aria-label="核心运行指标">
+            <div class="hero-stat" style="--hue:#2ee6c5">
+              <div class="hero-stat-val">06</div>
+              <div class="hero-stat-label">完整交付项目</div>
+            </div>
+            <div class="hero-stat" style="--hue:#ffb224">
+              <div class="hero-stat-val">2 Stores</div>
+              <div class="hero-stat-label">闲鱼自动发货矩阵</div>
+            </div>
+            <div class="hero-stat" style="--hue:#5b8cff">
+              <div class="hero-stat-val">24/7</div>
+              <div class="hero-stat-label">本地多智能体常驻运行</div>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 01 WORK LEDGER ==================== -->
-    <section id="projects" class="section">
+    <section class="section">
       <div class="wrap">
-        <div class="section-header">
-          <div class="section-index"><span>01</span>SELECTED WORK</div>
+        <div class="section-header-inline">
           <div>
-            <h2 class="section-title">真实跑在生产环境里的作品目录</h2>
-            <p class="section-lead">点击任意条目展开技术链路与交付细节，涵盖开源工具、商业变现、企业定制与行业顾问。</p>
+            <div class="section-index"><span>01</span>FEATURED WORK</div>
+            <h2 class="section-title">精选代表作</h2>
           </div>
+          <a class="section-more" href="/work/">查看全部 06 个项目 →</a>
         </div>
 
-        <div class="filter-tabs" role="group" aria-label="按类别筛选项目">
-          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">全部 06</button>
-          <button class="filter-tab" type="button" data-filter="agent" aria-pressed="false">AI 与智能体</button>
-          <button class="filter-tab" type="button" data-filter="commerce" aria-pressed="false">商业自动化</button>
-          <button class="filter-tab" type="button" data-filter="enterprise" aria-pressed="false">企业与顾问</button>
-          <button class="filter-tab" type="button" data-filter="hardware" aria-pressed="false">硬件生态</button>
-        </div>
-
-        <div class="work-ledger">
-          <!-- 01 (Default Open) -->
-          <article class="work-item is-open" data-category="agent hardware" style="--hue: #2ee6c5">
-            <button class="work-trigger" type="button" aria-expanded="true">
-              <span class="work-num">01</span>
-              <span>
-                <span class="work-title">Apple Health AI Bridge</span>
-                <span class="work-brief">Apple Watch 健康与天气自动采集，睡醒直推 Hermes 微信健康晨报</span>
-              </span>
-              <span class="work-meta">
-                Open Source
-                <span class="work-meta-sub">Shortcuts · Node.js · Hermes</span>
-              </span>
-              <span class="work-toggle">收起 −</span>
-            </button>
-            <div class="work-detail">
-              <div class="work-detail-grid">
-                <div>
-                  <p>
-                    打通 iPhone Apple Shortcuts、iCloud Drive 与 Mac 本地接收器及 Hermes Agent 的完整链路。每天自动汇总昨日活动、心率、夜间睡眠与本地天气 JSON，在个人设备与授权同步环境内完成分析，每天睡醒自动向微信推送个人身体状态摘要与当日建议。
-                  </p>
-                  <div class="work-flow-line">
-                    Apple Watch<span>→</span>iOS Shortcuts<span>→</span>iCloud Drive<span>→</span>Mac Receiver<span>→</span>Hermes 微信晨报
-                  </div>
-                </div>
-                <div class="work-specs">
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">STATUS</span>
-                    <span class="work-spec-v">真机验证 · 持续运行</span>
-                  </div>
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">LICENSE</span>
-                    <span class="work-spec-v">GitHub Public Repo</span>
-                  </div>
-                  <a class="work-ext-link" href="https://github.com/782950051-hash/apple-health-ai-bridge" target="_blank" rel="noopener noreferrer">
-                    github.com/782950051-hash/apple-health-ai-bridge ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 02 (Default Open) -->
-          <article class="work-item is-open" data-category="commerce" style="--hue: #ffb224">
-            <button class="work-trigger" type="button" aria-expanded="true">
-              <span class="work-num">02</span>
-              <span>
-                <span class="work-title">闲鱼自动发货与多店矩阵</span>
-                <span class="work-brief">7×24 无人值守自动发货与数字商品交付中枢，正在拓展第二家店铺</span>
-              </span>
-              <span class="work-meta">
-                Scaling · 2 Stores
-                <span class="work-meta-sub">Auto-Delivery · xy-tools-hub</span>
-              </span>
-              <span class="work-toggle">收起 −</span>
-            </button>
-            <div class="work-detail">
-              <div class="work-detail-grid">
-                <div>
-                  <p>
-                    直接跑通现金流闭环的闲鱼自动发货与运营工具体系。覆盖买家拍单触发、规则校验、自动发卡交付及配套工具页中枢，第一家店铺已实现稳定自动运转，目前正在把整套自动化能力快速复制到第二家店铺。
-                  </p>
-                  <div class="work-flow-line">
-                    订单触发<span>→</span>规则校验<span>→</span>秒级自动发货<span>→</span>多店矩阵复制
-                  </div>
-                </div>
-                <div class="work-specs">
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">SCALE</span>
-                    <span class="work-spec-v">1 号店运行中 · 2 号店筹备</span>
-                  </div>
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">REPO</span>
-                    <span class="work-spec-v">xy-tools-hub</span>
-                  </div>
-                  <a class="work-ext-link" href="https://github.com/782950051-hash/xy-tools-hub" target="_blank" rel="noopener noreferrer">
-                    github.com/782950051-hash/xy-tools-hub ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03 -->
-          <article class="work-item" data-category="agent" style="--hue: #5b8cff">
-            <button class="work-trigger" type="button" aria-expanded="false">
-              <span class="work-num">03</span>
-              <span>
-                <span class="work-title">OpenClaw &amp; Hermes 多智能体自治中枢</span>
-                <span class="work-brief">准生产级多 Agent 编排、飞书知识库、微信控主机与全自动内容流水线</span>
-              </span>
-              <span class="work-meta">
-                Production
-                <span class="work-meta-sub">OpenClaw · Hermes · Lark</span>
-              </span>
-              <span class="work-toggle">展开 +</span>
-            </button>
-            <div class="work-detail">
-              <div class="work-detail-grid">
-                <div>
-                  <p>
-                    从 0 到 1 搭建的个人「数字大脑」。深入解决多 Agent 记忆隔离、会话串线、状态漂移与长会话中断压缩恢复等工程痛点；现已打通飞书知识库写入、微信私聊远程控制 Mac 主机、7×24 全网情报分析以及小红书/微信公众号全自动成稿流水线。
-                  </p>
-                  <div class="work-flow-line">
-                    全网情报<span>→</span>多 Agent 编排<span>→</span>飞书/微信网关<span>→</span>公众号草稿 / 小红书发布
-                  </div>
-                </div>
-                <div class="work-specs">
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">RUNTIME</span>
-                    <span class="work-spec-v">Mac mini 24/7 Local Node</span>
-                  </div>
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">CHANNELS</span>
-                    <span class="work-spec-v">WeChat · Lark · XHS · MP</span>
-                  </div>
-                  <a class="work-ext-link" href="#architecture">查看系统架构蓝图 ↓</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04 -->
-          <article class="work-item" data-category="enterprise" style="--hue: #ff5fa2">
-            <button class="work-trigger" type="button" aria-expanded="false">
-              <span class="work-num">04</span>
-              <span>
-                <span class="work-title">企业 ERP 定制插件与财务/库存自动化</span>
-                <span class="work-brief">深入企业一线业务流，交付 ERP 功能插件、成本核对与票据批处理工具</span>
-              </span>
-              <span class="work-meta">
-                B2B Delivered
-                <span class="work-meta-sub">ERP Plugin · WPS · PDF</span>
-              </span>
-              <span class="work-toggle">展开 +</span>
-            </button>
-            <div class="work-detail">
-              <div class="work-detail-grid">
-                <div>
-                  <p>
-                    面向真实企业业务场景定制开发 ERP 系统插件，补齐标准软件无法覆盖的业务断点；同步交付 WPS/Excel 成本库自动匹配标红、多月库存表归并汇总以及多票据 PDF 发票批量清理核对工具，直接替业务与财务团队砍掉高重复人工。
-                  </p>
-                  <div class="work-flow-line">
-                    ERP 单据流<span>→</span>定制插件扩展<span>→</span>成本库匹配标红<span>→</span>财务/库存自动汇总
-                  </div>
-                </div>
-                <div class="work-specs">
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">DELIVERY</span>
-                    <span class="work-spec-v">已上线交付企业使用</span>
-                  </div>
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">SCOPE</span>
-                    <span class="work-spec-v">ERP 插件 · 成本/库存/发票</span>
-                  </div>
-                  <a class="work-ext-link" href="#contact">联系定制开发 →</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 05 -->
-          <article class="work-item" data-category="agent enterprise" style="--hue: #b6f03c">
-            <button class="work-trigger" type="button" aria-expanded="false">
-              <span class="work-num">05</span>
-              <span>
-                <span class="work-title">三角洲护航俱乐部 · AI 应用落地指导</span>
-                <span class="work-brief">面向垂直游戏护航俱乐部梳理 AI 工作流并指导团队实战落地</span>
-              </span>
-              <span class="work-meta">
-                AI Advisory
-                <span class="work-meta-sub">Workflow · Team Ops</span>
-              </span>
-              <span class="work-toggle">展开 +</span>
-            </button>
-            <div class="work-detail">
-              <div class="work-detail-grid">
-                <div>
-                  <p>
-                    拒绝空洞的 AI 概念课，直接下沉到三角洲护航俱乐部的真实业务环节，针对客户接待、订单流转、内容宣发与内部协作痛点，设计并手把手指导团队跑通可复用的 AI 提效工作流。
-                  </p>
-                  <div class="work-flow-line">
-                    业务痛点拆解<span>→</span>AI 工作流设计<span>→</span>团队实操落地<span>→</span>接待与运营提效
-                  </div>
-                </div>
-                <div class="work-specs">
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">ROLE</span>
-                    <span class="work-spec-v">AI 应用落地顾问</span>
-                  </div>
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">INDUSTRY</span>
-                    <span class="work-spec-v">垂直游戏服务俱乐部</span>
-                  </div>
-                  <a class="work-ext-link" href="#contact">预约企业/团队 AI 指导 →</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 06 -->
-          <article class="work-item" data-category="hardware commerce" style="--hue: #ff7a45">
-            <button class="work-trigger" type="button" aria-expanded="false">
-              <span class="work-num">06</span>
-              <span>
-                <span class="work-title">硬件对比助手微信小程序</span>
-                <span class="work-brief">独立设计并上架微信生态，显卡 / CPU / 内存条参数一键对比避坑</span>
-              </span>
-              <span class="work-meta">
-                Live on WeChat
-                <span class="work-meta-sub">MiniProgram · PC Hardware</span>
-              </span>
-              <span class="work-toggle">展开 +</span>
-            </button>
-            <div class="work-detail">
-              <div class="work-detail-grid">
-                <div>
-                  <p>
-                    面向 DIY 装机与硬件爱好者独立开发并上架的微信小程序。将复杂的显卡、CPU、内存条规格整理为清晰直观的一键对比界面，帮普通玩家快速做装机决策、少交智商税。
-                  </p>
-                  <div class="work-flow-line">
-                    选择型号<span>→</span>核心参数对齐<span>→</span>显卡 / CPU / 内存一键对比
-                  </div>
-                </div>
-                <div class="work-specs">
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">PLATFORM</span>
-                    <span class="work-spec-v">微信小程序（已上架）</span>
-                  </div>
-                  <div class="work-spec-row">
-                    <span class="work-spec-k">ACCESS</span>
-                    <span class="work-spec-v">页底直接微信扫码体验</span>
-                  </div>
-                  <a class="work-ext-link" href="#contact">跳至小程序码 ↓</a>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="featured-grid">
+          
+        <a class="feature-card" href="/work/health-bridge/" style="--hue: #2ee6c5">
+          <div class="feature-card-top">
+            <span class="feature-num">01</span>
+            <span class="feature-status">Open Source</span>
+          </div>
+          <h3 class="feature-title">Apple Health AI Bridge</h3>
+          <p class="feature-desc">Apple Watch 健康与天气自动采集，睡醒直推 Hermes 微信健康晨报</p>
+          <div class="feature-stack"><span>Apple Shortcuts</span><span>iCloud Drive</span><span>Node.js</span></div>
+          <div class="feature-enter">进入项目详情 <span aria-hidden="true">→</span></div>
+        </a>
+        <a class="feature-card" href="/work/xianyu/" style="--hue: #ffb224">
+          <div class="feature-card-top">
+            <span class="feature-num">02</span>
+            <span class="feature-status">Scaling · 2 Stores</span>
+          </div>
+          <h3 class="feature-title">闲鱼自动发货与多店矩阵</h3>
+          <p class="feature-desc">7×24 无人值守自动发货与数字商品交付中枢，正在拓展第二家店铺</p>
+          <div class="feature-stack"><span>Auto-Delivery</span><span>Multi-Store Ops</span><span>Web Hub</span></div>
+          <div class="feature-enter">进入项目详情 <span aria-hidden="true">→</span></div>
+        </a>
+        <a class="feature-card" href="/work/agents/" style="--hue: #5b8cff">
+          <div class="feature-card-top">
+            <span class="feature-num">03</span>
+            <span class="feature-status">Production</span>
+          </div>
+          <h3 class="feature-title">OpenClaw &amp; Hermes 多智能体自治中枢</h3>
+          <p class="feature-desc">准生产级多 Agent 编排、飞书知识库、微信控主机与全自动内容流水线</p>
+          <div class="feature-stack"><span>OpenClaw</span><span>Hermes</span><span>Codex</span></div>
+          <div class="feature-enter">进入项目详情 <span aria-hidden="true">→</span></div>
+        </a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02 ARCHITECTURE BLUEPRINT ==================== -->
-    <section id="architecture" class="section">
+    <section class="section">
       <div class="wrap">
-        <div class="section-header">
-          <div class="section-index"><span>02</span>ARCHITECTURE</div>
+        <div class="section-header-inline">
           <div>
-            <h2 class="section-title">系统如何无人值守地运转</h2>
-            <p class="section-lead">切换 3 条核心生产管线，查看数据、指令与交付的完整工程链路。</p>
+            <div class="section-index"><span>02</span>EXPLORE</div>
+            <h2 class="section-title">站点目录</h2>
           </div>
         </div>
 
-        <div class="blueprint-tabs" role="tablist" aria-label="系统架构管线切换">
-          <button class="blueprint-tab is-active" type="button" role="tab" aria-selected="true" data-pipeline="health">
-            01 · 健康与天气晨报链路
-          </button>
-          <button class="blueprint-tab" type="button" role="tab" aria-selected="false" data-pipeline="agents">
-            02 · 多智能体内容闭环
-          </button>
-          <button class="blueprint-tab" type="button" role="tab" aria-selected="false" data-pipeline="commerce">
-            03 · 闲鱼自动发货 &amp; ERP
-          </button>
-        </div>
-
-        <div class="blueprint-top">
-          <div id="bp-title" class="blueprint-title"></div>
-          <div id="bp-meta" class="blueprint-meta"></div>
-        </div>
-
-        <div id="bp-track" class="schematic-track"></div>
-        <div id="bp-foot" class="blueprint-foot"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 03 LAB SPEC SHEET ==================== -->
-    <section id="lab" class="section">
-      <div class="wrap">
-        <div class="section-header">
-          <div class="section-index"><span>03</span>LAB &amp; NOTES</div>
-          <div>
-            <h2 class="section-title">极客实验室与底层折腾记录</h2>
-            <p class="section-lead">主线产品之外，在嵌入式、桌面代理、音视频编码与量化脚本上的持续实验。</p>
-          </div>
-        </div>
-
-        <div class="lab-grid">
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">desktop-ai-bridge</span>
-              <span class="lab-domain">COMPUTER USE</span>
-            </div>
-            <p class="lab-summary">小智 AI 与电脑控制桥接：结合桌面截图、OCR 识别与本地代理，用自然语言驱动电脑操作。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">esp32-s3-assistant</span>
-              <span class="lab-domain">EMBEDDED / IOT</span>
-            </div>
-            <p class="lab-summary">ESP32-S3 嵌入式 AI 语音助手功能重设计，探索低功耗端侧硬件与主动交互体验。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">hiveos-monitor</span>
-              <span class="lab-domain">INFRA / OPS</span>
-            </div>
-            <p class="lab-summary">macOS LaunchAgent 守护进程与微信指令联动，随时远程查询 Hive OS 算力集群实时状态。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">gate-paper-trader</span>
-              <span class="lab-domain">QUANT / SCRIPT</span>
-            </div>
-            <p class="lab-summary">Gate 新币行情监听与自动化模拟交易守护程序，持续验证事件驱动策略逻辑。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">media-codec-pipeline</span>
-              <span class="lab-domain">FFMPEG / CODEC</span>
-            </div>
-            <p class="lab-summary">FFmpeg 底层视频批处理管线，涵盖批量去黑屏、YUV 色彩通道与 H.264 编码参数精细控制。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">homekit-ac-bridge</span>
-              <span class="lab-domain">SMART HOME</span>
-            </div>
-            <p class="lab-summary">将传统美的空调桥接接入 Apple 家庭（HomeKit），打通 Siri 语音与自动化温控场景。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">isolated-shop-browser</span>
-              <span class="lab-domain">BROWSER / NET</span>
-            </div>
-            <p class="lab-summary">面向电商运营的专用网络隔离与环境检测浏览器工具，保障多店铺环境稳定安全。</p>
-          </div>
-
-          <div class="lab-entry">
-            <div class="lab-entry-top">
-              <span class="lab-name">wechat-codex-remote</span>
-              <span class="lab-domain">REMOTE OPS</span>
-            </div>
-            <p class="lab-summary">微信直连本机 Codex / Hermes 网关，出门在外也能随时派发任务、查看进度并控制主机。</p>
-          </div>
+        <div class="portal-grid">
+          <a class="portal-item" href="/work/" style="--hue:#2ee6c5">
+            <span class="portal-idx">01</span>
+            <h3>作品集</h3>
+            <p>6 个真实生产项目，各自独立页面拆解架构与交付成果。</p>
+            <span class="portal-go">进入 /work →</span>
+          </a>
+          <a class="portal-item" href="/lab/" style="--hue:#5b8cff">
+            <span class="portal-idx">02</span>
+            <h3>极客实验室</h3>
+            <p>ESP32-S3、小智桌面代理、Hive OS、HomeKit 等 8 项硬核实验。</p>
+            <span class="portal-go">进入 /lab →</span>
+          </a>
+          <a class="portal-item" href="/about/" style="--hue:#ff5fa2">
+            <span class="portal-idx">03</span>
+            <h3>关于王百万</h3>
+            <p>工程信条、全栈工具链与 2025–2026 关键项目里程碑。</p>
+            <span class="portal-go">进入 /about →</span>
+          </a>
+          <a class="portal-item" href="/contact/" style="--hue:#ffb224">
+            <span class="portal-idx">04</span>
+            <h3>合作与联系</h3>
+            <p>ERP 插件定制、AI 自动化落地、顾问合作与微信小程序扫码。</p>
+            <span class="portal-go">进入 /contact →</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04 PROTOCOL & CONTACT ==================== -->
-    <section id="contact" class="section">
-      <div class="wrap">
-        <div class="section-header">
-          <div class="section-index"><span>04</span>CONTACT</div>
-          <div>
-            <h2 class="section-title">合作方式与直接联系</h2>
-            <p class="section-lead">承接企业 ERP / 内部工具插件定制、AI Agent 工作流搭建、电商自动化与实战顾问。</p>
-          </div>
+    <section class="section cta-band">
+      <div class="wrap cta-band-inner">
+        <div>
+          <div class="section-index"><span>03</span>NEXT STEP</div>
+          <h2 class="cta-band-title">有想法、有业务断点，或者想聊聊自动化？</h2>
         </div>
-
-        <div class="contact-layout">
-          <div class="principles">
-            <div class="principle">
-              <span class="principle-num">01</span>
-              <div>
-                <h3>交付优先，不做 Demo 摆设</h3>
-                <p>先搭稳工程骨架，再补齐异常处理与数据闭环，只关心系统能不能 7×24 稳定运行并产生真实回报。</p>
-              </div>
-            </div>
-            <div class="principle">
-              <span class="principle-num">02</span>
-              <div>
-                <h3>自动化杠杆，消灭重复劳动</h3>
-                <p>凡是能写成脚本、ERP 插件或 Agent 流水线的操作，绝不让人肉反复点鼠标。</p>
-              </div>
-            </div>
-            <div class="principle">
-              <span class="principle-num">03</span>
-              <div>
-                <h3>一个人覆盖完整执行链路</h3>
-                <p>从需求拆解、全栈研发、运维部署到商业变现收拢在同一套执行半径内，决策快、落地狠。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-direct">
-            <div>
-              <div class="wechat-label">WECHAT / CLICK TO COPY</div>
-              <button class="wechat-trigger" type="button" data-copy-wechat aria-label="点击复制微信号 qishu_2">
-                <span>qishu_2</span>
-                <span class="wechat-copy-hint">[复制]</span>
-              </button>
-              <p class="wechat-sub">加好友请备注来意（ERP 定制 / AI 自动化 / 顾问交流）。</p>
-            </div>
-
-            <div class="qr-row">
-              <img class="qr-img" src="miniprogram-qr.png" alt="硬件对比助手微信小程序码" width="104" height="104" loading="lazy" />
-              <div>
-                <h3 class="qr-title">硬件对比助手 · 微信小程序</h3>
-                <p class="qr-desc">微信扫码直接打开，支持显卡 / CPU / 内存条一键参数对比。</p>
-              </div>
-            </div>
-          </div>
+        <div class="cta-band-actions">
+          <a class="action-primary" href="/contact/">查看合作方式 →</a>
+          <button class="action-secondary" type="button" data-copy-wechat>复制微信 qishu_2</button>
         </div>
       </div>
     </section>
+  
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>© 2026 王百万瞎机霸搞工作室 · wangbaiwan.xyz</div>
       <div class="footer-links">
-        <a href="https://github.com/782950051-hash" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/work/">作品</a>
+        <a href="/lab/">实验室</a>
+        <a href="/about/">关于</a>
+        <a href="/contact/">合作</a>
+        <a href="https://github.com/782950051-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <button type="button" data-open-palette>⌘K 指令台</button>
-        <a href="#top">Top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== CMD+K COMMAND PALETTE ==================== -->
   <div id="palette-backdrop" class="palette-backdrop" aria-hidden="true">
     <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="极客快捷指令台">
       <div class="palette-input-wrap">
         <span class="palette-prompt">&gt;</span>
-        <input id="palette-input" class="palette-input" type="text" placeholder="搜索项目、跳转板块、复制微信号..." autocomplete="off" />
+        <input id="palette-input" class="palette-input" type="text" placeholder="搜索项目、跳转页面、复制微信号..." autocomplete="off" />
         <span class="palette-esc">ESC</span>
       </div>
       <div id="palette-list" class="palette-list"></div>
@@ -575,6 +258,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
