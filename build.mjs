@@ -59,7 +59,7 @@ function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="theme-color" content="#07070b" />
+  <meta name="theme-color" content="#090b0e" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${escapeHtml(canonical)}" />
   <meta property="og:title" content="${escapeHtml(fullTitle)}" />
@@ -162,15 +162,18 @@ function renderHomePage() {
           </div>
           <h3 class="feature-title">${escapeHtml(p.title)}</h3>
           <p class="feature-desc">${escapeHtml(p.shortDesc)}</p>
+          <div class="feature-enter">
+            <span>${escapeHtml(p.previewHint)}</span>
+            <span class="feature-arrow" aria-hidden="true">→</span>
+          </div>
           <div class="feature-stack">${p.stack.slice(0, 3).map((s) => `<span>${escapeHtml(s)}</span>`).join("")}</div>
-          <div class="feature-enter">进入项目详情 <span aria-hidden="true">→</span></div>
         </a>`
     )
     .join("");
 
   const content = `
     <section class="hero">
-      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="wrap">
         <div class="hero-meta-bar">
           <span>SOLO ENGINEER / BEIJING / EST. 2025</span>
@@ -185,13 +188,13 @@ function renderHomePage() {
         </h1>
 
         <p class="hero-statement">
-          一个人，写能自己<em>赚钱和干活</em>的系统。
+          把业务流程做成能<em>持续运行</em>的系统。
         </p>
 
         <div class="hero-lower">
           <div>
             <p class="hero-copy">
-              不画 PPT，不做概念演示。从 Apple Watch 健康与天气自动桥梁、OpenClaw / Hermes 多智能体自治，到闲鱼双店自动发货、企业 ERP 定制插件与垂直行业 AI 落地——只交付真实跑在生产环境里的代码。
+              不画 PPT，不做概念演示。从个人效率、商业自动化到企业内部流程，用代码和 AI 交付 7×24 真正跑在生产环境里的系统。
             </p>
             <div class="hero-actions">
               <a class="action-primary" href="/work/">探索全部作品 →</a>
@@ -200,19 +203,28 @@ function renderHomePage() {
             </div>
           </div>
 
-          <aside class="hero-stats" aria-label="核心运行指标">
-            <div class="hero-stat" style="--hue:#2ee6c5">
+          <aside class="hero-stats" aria-label="核心运行指标与直达入口">
+            <a class="hero-stat" href="/work/">
               <div class="hero-stat-val">06</div>
-              <div class="hero-stat-label">完整交付项目</div>
-            </div>
-            <div class="hero-stat" style="--hue:#ffb224">
+              <div class="hero-stat-meta">
+                <span class="hero-stat-label">完整交付项目</span>
+                <span class="hero-stat-go" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a class="hero-stat" href="/work/xianyu/">
               <div class="hero-stat-val">2 Stores</div>
-              <div class="hero-stat-label">闲鱼自动发货矩阵</div>
-            </div>
-            <div class="hero-stat" style="--hue:#5b8cff">
+              <div class="hero-stat-meta">
+                <span class="hero-stat-label">闲鱼自动发货矩阵</span>
+                <span class="hero-stat-go" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a class="hero-stat" href="/work/agents/">
               <div class="hero-stat-val">24/7</div>
-              <div class="hero-stat-label">本地多智能体常驻运行</div>
-            </div>
+              <div class="hero-stat-meta">
+                <span class="hero-stat-label">本地多智能体常驻运行</span>
+                <span class="hero-stat-go" aria-hidden="true">→</span>
+              </div>
+            </a>
           </aside>
         </div>
       </div>
@@ -311,8 +323,8 @@ function renderWorkIndexPage() {
             .map((n) => escapeHtml(n.name))
             .join(" <span>→</span> ")}</div>
           <div class="work-card-foot">
+            <span class="work-card-go">${escapeHtml(p.previewHint)} →</span>
             <span class="work-card-cat">${escapeHtml(p.categoryLabel)}</span>
-            <span class="work-card-go">查看详情 →</span>
           </div>
         </a>`
   ).join("");
